@@ -11,6 +11,9 @@ const HomePage=()=>{
         setLoading(true);
         try{
             const response=await fetch(env_config.api);
+            if (!response.ok) {
+                throw new Error(`Request failed with status ${response.status}`);
+            }
             const data=await response.json()
             setIsError(false);
             setJoke(data.joke);
@@ -28,7 +31,7 @@ const HomePage=()=>{
             <h1 className="font-bold text-2xl">Random Joke</h1>
             <div className="text-sm text-gray-500">Click the button to fetch a fresh one.</div>
             <button className="bg-blue-400 border-none rounded px-2 py-1 text-white" disabled={loading} onClick={fetchJoke}
-            >{loading? "Fetching…":"Fetch joke"}</button>
+            >{loading? "Fetching...":"Fetch joke"}</button>
             {
                 isError?
                 <div className="text-center">
