@@ -10,7 +10,7 @@ const HomePage=()=>{
     const fetchJoke=async()=>{
         setLoading(true);
         try{
-            const response=await fetch(env_config.api+"hello");
+            const response=await fetch(env_config.api);
             const data=await response.json()
             setIsError(false);
             setJoke(data.joke);
