@@ -16,7 +16,10 @@ const HomePage=()=>{
             }
             const data=await response.json()
             setIsError(false);
-            setJoke(data.joke);
+            setJoke(
+            data.joke ??
+                (data.setup && data.punchline ? `${data.setup} ${data.punchline}` : null)
+            );
         }catch(err){
             console.log("error occured")
             setIsError(true);
